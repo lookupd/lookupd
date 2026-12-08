@@ -24,5 +24,18 @@ export function formatResults(res: FindResponse): string {
       for (const l of snippet.value.split("\n")) lines.push(`     ${l}`);
     }
   });
+  const skills = res.skills ?? [];
+  if (skills.length > 0) {
+    lines.push("", "Agent Skills for the same task (SKILL.md files, ranked apart):");
+    skills.forEach((r, i) => {
+      lines.push("", `${i + 1}. ${r.name}`);
+      if (r.description) lines.push(`   ${r.description}`);
+      if (r.websiteUrl) lines.push(`   source: ${r.websiteUrl}`);
+      for (const snippet of r.install ?? []) {
+        lines.push(`   install (${snippet.label}):`);
+        for (const l of snippet.value.split("\n")) lines.push(`     ${l}`);
+      }
+    });
+  }
   return `${lines.join("\n")}\n`;
 }

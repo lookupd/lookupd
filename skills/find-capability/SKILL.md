@@ -59,7 +59,13 @@ have neither, tell the user how to add the tools and stop:
 `/plugin marketplace add lookupd/lookupd` then `/plugin install lookupd@lookupd`, or
 `claude mcp add lookupd -- npx -y lookupd@latest mcp`.
 
-If `results` is empty, say so plainly. Try one rephrase (broader noun, no brand name). If
+The response may also carry `skills`: up to three Agent Skills (SKILL.md instruction files) for
+the same task, ranked apart from the servers. Each has `skill` (repository and directory),
+`websiteUrl` (its directory on GitHub) and `install` when a plugin carries it. Offer one when
+instructions would do the job better than a new tool, and say that it is a skill, not a server.
+Skills are not probed and take no outcome report.
+
+If `results` and `skills` are both empty, say so plainly. Try one rephrase (broader noun, no brand name). If
 `note` says no searchable terms, use plain words. Never invent an entry.
 
 ## Step 3: propose, and wait for approval

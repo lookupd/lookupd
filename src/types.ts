@@ -63,6 +63,8 @@ export interface FindResult {
 
 export interface FindResponse {
   results: FindResult[];
+  /** Up to three Agent Skills for the same task, ranked apart; present when no kind was asked for. */
+  skills?: FindResult[];
   /** Reserved for labeled placement; empty while placement is not offered. */
   featured?: FindResult[];
   ranking: "provisional" | string;
