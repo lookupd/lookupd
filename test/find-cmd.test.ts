@@ -61,3 +61,21 @@ test("find prints no skills heading when the API returned none", () => {
   expect(none).toBe(absent);
   expect(none).not.toContain("Agent Skills");
 });
+
+test("find names a server's tools that match the task, and says nothing when there are none", () => {
+  const out = formatResults({
+    ranking: "provisional",
+    results: [
+      entry({
+        matchedTools: [
+          { name: "read_pdf", description: "Read a PDF" },
+          { name: "extract_text", description: null },
+        ],
+      }),
+      entry({ name: "io.github.acme/other", matchedTools: [] }),
+    ],
+  });
+
+  expect(out).toContain("   tools for this: read_pdf, extract_text\n");
+  expect(out.match(/tools for this/g)).toHaveLength(1);
+});

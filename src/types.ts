@@ -59,6 +59,8 @@ export interface FindResult {
     verification: string;
     publisher?: string | null;
   };
+  /** On a server: up to three of its tools (as last probed) that match the task. Publisher text. */
+  matchedTools?: { name: string; description: string | null }[];
 }
 
 export interface FindResponse {

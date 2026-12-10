@@ -19,6 +19,8 @@ export function formatResults(res: FindResponse): string {
     );
     if (r.description) lines.push(`   ${r.description}`);
     if (r.transports?.length) lines.push(`   transports: ${r.transports.join(", ")}`);
+    if (r.matchedTools?.length)
+      lines.push(`   tools for this: ${r.matchedTools.map((t) => t.name).join(", ")}`);
     for (const snippet of r.install ?? []) {
       lines.push(`   install (${snippet.label}):`);
       for (const l of snippet.value.split("\n")) lines.push(`     ${l}`);
